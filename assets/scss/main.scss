@@ -68,6 +68,10 @@ button {
   padding-top: 7rem;
   padding-bottom: 5rem;
   min-height: calc(100vh - 120px);
+
+  @media (max-width: 860px) {
+    padding-top: 3rem;
+  }
 }
 
 .page-header {

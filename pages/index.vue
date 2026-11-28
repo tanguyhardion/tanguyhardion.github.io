@@ -38,7 +38,7 @@
           class="stat-card glass-card"
           v-reveal:fade-up="idx * 100"
         >
-          <span class="stat-value">{{ stat.value }}</span>
+          <span class="stat-value" :style="{ '--longest-word': longestWord(stat.value) }">{{ stat.value }}</span>
           <span class="stat-label">{{ stat.label }}</span>
         </div>
       </div>
@@ -53,6 +53,10 @@ import SolarSystemHero from '~/components/SolarSystemHero.vue';
 import TableOfContents, { type TocItem } from '~/components/TableOfContents.vue';
 
 const { currentLang, t } = useLanguage();
+
+// Longest word length, used to shrink the font so words never break mid-word.
+const longestWord = (value: string | number) =>
+  Math.max(...String(value).split(/\s+/).map((w) => w.length));
 
 const tocItems = computed<TocItem[]>(() => [
   {
@@ -172,16 +176,16 @@ const tocItems = computed<TocItem[]>(() => [
     align-items: center;
     text-align: center;
     padding: 1.5rem 1rem;
+    container-type: inline-size;
 
     .stat-value {
       width: 100%;
-      font-size: clamp(1.25rem, 4vw, 2.2rem);
+      // Monospace glyphs are ~0.6em wide: cap the size so the longest word fits the card.
+      font-size: min(clamp(1.25rem, 4vw, 2.2rem), calc(100cqi / (var(--longest-word, 1) * 0.62)));
       font-weight: 800;
       color: #FFF;
       font-family: $font-mono;
       line-height: 1.2;
-      overflow-wrap: anywhere;
-      word-break: break-word;
       background: linear-gradient(180deg, #FFFFFF, #FF3B5C);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;

@@ -77,80 +77,58 @@
           </svg>
         </a>
 
-        <!-- Mobile Menu Toggle Button -->
-        <button class="mobile-toggle-btn" @click="mobileOpen = !mobileOpen" aria-label="Toggle navigation menu">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path v-if="!mobileOpen" d="M4 6h16M4 12h16M4 18h16"/>
-            <path v-else d="M6 18L18 6M6 6l12 12"/>
-          </svg>
-        </button>
       </div>
     </div>
-
-    <!-- Mobile Dropdown Navigation -->
-    <transition name="mobile-slide">
-      <div v-if="mobileOpen" class="mobile-dropdown glass-card">
-        <NuxtLink to="/" class="mobile-nav-link" @click="mobileOpen = false">
-          {{ t.nav.home }}
-        </NuxtLink>
-        <NuxtLink to="/academics" class="mobile-nav-link" @click="mobileOpen = false">
-          {{ t.nav.academics }}
-        </NuxtLink>
-        <NuxtLink to="/experience" class="mobile-nav-link" @click="mobileOpen = false">
-          {{ t.nav.experience }}
-        </NuxtLink>
-        <NuxtLink to="/projects" class="mobile-nav-link" @click="mobileOpen = false">
-          {{ t.nav.projects }}
-        </NuxtLink>
-        <NuxtLink to="/skills" class="mobile-nav-link" @click="mobileOpen = false">
-          {{ t.nav.skills }}
-        </NuxtLink>
-        <NuxtLink to="/more" class="mobile-nav-link" @click="mobileOpen = false">
-          {{ t.nav.more }}
-        </NuxtLink>
-
-        <div class="mobile-menu-actions">
-          <button
-            class="mobile-menu-action"
-            @click="toggleLanguage"
-            :title="currentLang === 'en' ? 'Passer en Français' : 'Switch to English'"
-          >
-            <Icon :icon="currentLang === 'en' ? 'emojione-v1:flag-for-united-kingdom' : 'emojione-v1:flag-for-france'" class="flag-icon" />
-            <span>{{ currentLang === 'en' ? 'Français' : 'English' }}</span>
-          </button>
-
-          <div class="mobile-social-actions">
-            <a :href="`mailto:${contact.email}`" class="social-btn" title="Email" aria-label="Email">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
-                <polyline points="22,6 12,13 2,6"/>
-              </svg>
-            </a>
-            <a :href="contact.github" target="_blank" rel="noopener noreferrer" class="social-btn" title="GitHub Profile" aria-label="GitHub Profile">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
-              </svg>
-            </a>
-            <a :href="contact.linkedin" target="_blank" rel="noopener noreferrer" class="social-btn" title="LinkedIn Profile" aria-label="LinkedIn Profile">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9v8.37H9.25V10.9H6.46M7.86 6.74a1.6 1.6 0 1 0 0 3.2 1.6 1.6 0 0 0 0-3.2z"/>
-              </svg>
-            </a>
-          </div>
-        </div>
-      </div>
-    </transition>
   </header>
+
+  <!-- Mobile Floating Bottom Navigation -->
+  <nav class="bottom-nav" aria-label="Main navigation">
+    <NuxtLink
+      v-for="item in navItems"
+      :key="item.to"
+      :to="item.to"
+      class="bottom-nav-link"
+      :class="{ active: isActive(item.to) }"
+      :aria-label="item.label"
+      :title="item.label"
+    >
+      <Icon :icon="isActive(item.to) ? item.iconActive : item.icon" class="bottom-nav-icon" />
+    </NuxtLink>
+
+    <span class="bottom-nav-divider" aria-hidden="true"></span>
+
+    <button
+      class="bottom-nav-link bottom-nav-lang"
+      @click="toggleLanguage"
+      :aria-label="currentLang === 'en' ? 'Passer en Français' : 'Switch to English'"
+      :title="currentLang === 'en' ? 'Passer en Français' : 'Switch to English'"
+    >
+      <Icon :icon="currentLang === 'en' ? 'emojione-v1:flag-for-united-kingdom' : 'emojione-v1:flag-for-france'" class="flag-icon" />
+    </button>
+  </nav>
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue';
+import { computed } from 'vue';
+import { useRoute } from 'vue-router';
 import { Icon } from '@iconify/vue';
 import { useLanguage } from '~/composables/useLanguage';
 import { contact } from '~/data/portfolioData';
 
 const { currentLang, toggleLanguage, t } = useLanguage();
-const mobileOpen = ref(false);
+const route = useRoute();
+
+const navItems = computed(() => [
+  { to: '/', label: t.value.nav.home, icon: 'ph:house-bold', iconActive: 'ph:house-fill' },
+  { to: '/academics', label: t.value.nav.academics, icon: 'ph:graduation-cap-bold', iconActive: 'ph:graduation-cap-fill' },
+  { to: '/experience', label: t.value.nav.experience, icon: 'ph:briefcase-bold', iconActive: 'ph:briefcase-fill' },
+  { to: '/projects', label: t.value.nav.projects, icon: 'ph:folder-simple-bold', iconActive: 'ph:folder-simple-fill' },
+  { to: '/skills', label: t.value.nav.skills, icon: 'ph:lightning-bold', iconActive: 'ph:lightning-fill' },
+  { to: '/more', label: t.value.nav.more, icon: 'ph:dots-three-circle-bold', iconActive: 'ph:dots-three-circle-fill' }
+]);
+
+const isActive = (to: string) =>
+  to === '/' ? route.path === '/' : route.path === to || route.path.startsWith(`${to}/`);
 </script>
 
 <style lang="scss" scoped>
@@ -167,6 +145,10 @@ const mobileOpen = ref(false);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   border-bottom: 1px solid $border-subtle;
+
+  @media (max-width: 860px) {
+    display: none;
+  }
 }
 
 .header-content {
@@ -247,13 +229,6 @@ const mobileOpen = ref(false);
   display: flex;
   align-items: center;
   gap: 0.75rem;
-
-  @media (max-width: 860px) {
-    .lang-toggle-btn,
-    .social-btn {
-      display: none;
-    }
-  }
 }
 
 .lang-toggle-btn {
@@ -298,91 +273,79 @@ const mobileOpen = ref(false);
   }
 }
 
-.mobile-toggle-btn {
+.bottom-nav {
   display: none;
-  color: $text-main;
 
   @media (max-width: 860px) {
+    position: fixed;
+    left: 50%;
+    bottom: calc(0.75rem + env(safe-area-inset-bottom, 0px));
+    transform: translateX(-50%);
+    z-index: 100;
     display: flex;
     align-items: center;
-    justify-content: center;
-    width: 36px;
-    height: 36px;
+    gap: 0.15rem;
+    width: max-content;
+    max-width: calc(100vw - 1.5rem);
+    padding: 0.35rem;
+    border-radius: $radius-full;
+    background: rgba(14, 14, 18, 0.78);
+    backdrop-filter: blur(20px) saturate(140%);
+    -webkit-backdrop-filter: blur(20px) saturate(140%);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.06);
   }
 }
 
-.mobile-dropdown {
-  position: absolute;
-  top: 80px;
-  left: 1.5rem;
-  right: 1.5rem;
+.bottom-nav-link {
+  position: relative;
   display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-  padding: 1rem;
-  background: rgba(12, 12, 16, 0.95);
-  border: 1px solid $border-light;
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.8);
+  align-items: center;
+  justify-content: center;
+  // 7 buttons + divider must fit on narrow phones (down to 320px)
+  width: clamp(36px, calc((100vw - 4rem) / 7), 44px);
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: $radius-full;
+  color: $text-muted;
+  transition: color $transition-fast, background $transition-fast;
+  -webkit-tap-highlight-color: transparent;
 
-  .mobile-nav-link {
-    padding: 0.75rem 1rem;
-    font-size: 1rem;
-    font-weight: 500;
-    color: $text-muted;
-    border-radius: $radius-sm;
-
-    &:hover, &.router-link-active {
-      color: #FFF;
-      background: rgba(255, 255, 255, 0.08);
-    }
+  .bottom-nav-icon {
+    font-size: 1.35rem;
   }
 
-  .mobile-menu-actions {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    margin-top: 0.5rem;
-    padding: 1rem 1rem 0.25rem;
-    border-top: 1px solid $border-subtle;
+  .flag-icon {
+    font-size: 1.25rem;
   }
 
-  .mobile-menu-action {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    min-height: 36px;
-    color: $text-muted;
-    font-size: 0.95rem;
-    font-weight: 600;
-
-    &:hover {
-      color: $text-main;
-    }
-
-    .flag-icon {
-      font-size: 1.1rem;
-    }
+  &:active {
+    background: rgba(255, 255, 255, 0.06);
   }
 
-  .mobile-social-actions {
-    display: flex;
-    gap: 0.5rem;
+  &.active {
+    color: #FFF;
+    background: rgba(255, 255, 255, 0.1);
 
-    .social-btn {
-      width: 34px;
-      height: 34px;
+    &::after {
+      content: '';
+      position: absolute;
+      bottom: 5px;
+      left: 50%;
+      width: 4px;
+      height: 4px;
+      margin-left: -2px;
+      border-radius: $radius-full;
+      background: #FF3B5C;
     }
   }
 }
 
-.mobile-slide-enter-active,
-.mobile-slide-leave-active {
-  transition: all 0.25s ease-out;
-}
-.mobile-slide-enter-from,
-.mobile-slide-leave-to {
-  opacity: 0;
-  transform: translateY(-10px);
+.bottom-nav-divider {
+  width: 1px;
+  height: 22px;
+  margin: 0 0.2rem;
+  background: rgba(255, 255, 255, 0.12);
+  flex-shrink: 0;
 }
 </style>
