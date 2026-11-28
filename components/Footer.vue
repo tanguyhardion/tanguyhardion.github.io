@@ -41,6 +41,11 @@ const { t } = useLanguage();
   background: rgba(0, 0, 0, 0.8);
   padding: 4rem 0 2rem;
   margin-top: 4rem;
+
+  /* Leave room for the floating bottom nav on mobile */
+  @media (max-width: 860px) {
+    padding-bottom: calc(6.5rem + env(safe-area-inset-bottom, 0px));
+  }
   position: relative;
   z-index: 10;
 }

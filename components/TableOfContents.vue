@@ -224,6 +224,11 @@ onUnmounted(() => {
     transform: none;
     max-width: calc(100vw - 2.5rem);
   }
+
+  /* Sit above the floating bottom nav */
+  @media (max-width: 860px) {
+    bottom: calc(5rem + env(safe-area-inset-bottom, 0px));
+  }
 }
 
 .toc-container {
