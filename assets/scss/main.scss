@@ -15,6 +15,8 @@ html {
   scroll-behavior: smooth;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  // No blue flash when tapping links and buttons on touch screens (inherited by everything)
+  -webkit-tap-highlight-color: transparent;
 }
 
 body {
