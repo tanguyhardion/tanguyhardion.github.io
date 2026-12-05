@@ -2,7 +2,7 @@
   <nav
     v-if="items && items.length > 0"
     class="toc-wrapper"
-    :class="{ 'is-collapsed': isCollapsed }"
+    :class="{ 'is-collapsed': isCollapsed, 'is-ready': isReady }"
     aria-label="On this page navigation"
   >
     <div class="toc-container glass-card">
@@ -10,25 +10,28 @@
       <div class="toc-header" @click="toggleCollapse">
         <div class="toc-title-group">
           <Icon icon="ph:list-bullets-bold" class="toc-icon" :style="{ color: resolvedAccentColor }" />
-          <span v-if="!isCollapsed" class="toc-title">{{ computedTitle }}</span>
+          <span class="toc-title">{{ computedTitle }}</span>
         </div>
         <button
           class="toggle-btn"
+          :aria-expanded="!isCollapsed"
           :aria-label="isCollapsed ? 'Expand section index' : 'Collapse section index'"
           :title="isCollapsed ? 'Expand' : 'Collapse'"
         >
-          <Icon :icon="isCollapsed ? 'ph:caret-left-bold' : 'ph:caret-right-bold'" />
+          <Icon icon="ph:caret-right-bold" class="toggle-caret" />
         </button>
       </div>
 
       <!-- TOC Item List -->
-      <transition name="toc-expand">
-        <ul v-show="!isCollapsed" class="toc-list">
+      <div class="toc-body">
+        <div class="toc-body-inner">
+          <ul class="toc-list">
           <li
-            v-for="item in items"
+            v-for="(item, index) in items"
             :key="item.id"
             class="toc-item"
             :class="{ active: activeId === item.id }"
+            :style="{ '--item-index': index }"
           >
             <button
               class="toc-link"
@@ -43,8 +46,9 @@
               <span class="item-label">{{ item.label }}</span>
             </button>
           </li>
-        </ul>
-      </transition>
+          </ul>
+        </div>
+      </div>
     </div>
   </nav>
 </template>
@@ -75,6 +79,8 @@ const props = withDefaults(
 const { currentLang } = useLanguage();
 const isCollapsed = ref(false);
 const activeId = ref<string>('');
+// Transitions stay off until the saved state is applied, so it doesn't animate on page load
+const isReady = ref(false);
 
 const STORAGE_KEY = 'toc_mobile_collapsed';
 
@@ -178,6 +184,7 @@ onMounted(() => {
     wasMobile = checkIsMobile();
     applyCollapsedState();
     window.addEventListener('resize', handleResize);
+    requestAnimationFrame(() => requestAnimationFrame(() => { isReady.value = true; }));
   }
   setTimeout(() => {
     setupObserver();
@@ -210,19 +217,14 @@ onUnmounted(() => {
   top: 50%;
   transform: translateY(-50%);
   z-index: 80;
-  max-width: 230px;
-  transition: all $transition-smooth;
-
-  &.is-collapsed {
-    max-width: 52px;
-  }
+  --toc-duration: 0.42s;
+  --toc-ease: cubic-bezier(0.32, 0.72, 0, 1);
 
   @media (max-width: 1200px) {
     top: auto;
     bottom: 1.5rem;
     right: 1.25rem;
     transform: none;
-    max-width: calc(100vw - 2.5rem);
   }
 
   /* Sit above the floating bottom nav */
@@ -241,7 +243,11 @@ onUnmounted(() => {
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  width: min(230px, calc(100vw - 2.5rem));
+  overflow: hidden;
+  // .glass-card sets these for hover lift; the panel should stay put
+  position: relative;
+  transform: none !important;
 
   &:hover {
     border-color: rgba(255, 255, 255, 0.2);
@@ -252,7 +258,6 @@ onUnmounted(() => {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.5rem;
   cursor: pointer;
   user-select: none;
   padding: 0.2rem 0.1rem;
@@ -262,6 +267,7 @@ onUnmounted(() => {
     align-items: center;
     gap: 0.5rem;
     overflow: hidden;
+    min-width: 0;
 
     .toc-icon {
       font-size: 1.15rem;
@@ -282,6 +288,7 @@ onUnmounted(() => {
     display: flex;
     align-items: center;
     justify-content: center;
+    flex-shrink: 0;
     width: 22px;
     height: 22px;
     border-radius: $radius-sm;
@@ -295,7 +302,21 @@ onUnmounted(() => {
   }
 }
 
+// Animating a grid row from 1fr to 0fr gives a smooth height change without measuring
+.toc-body {
+  display: grid;
+  grid-template-rows: 1fr;
+}
+
+.toc-body-inner {
+  min-height: 0;
+  overflow: hidden;
+}
+
 .toc-list {
+  // Fixed width keeps labels from reflowing while the panel narrows
+  width: calc(min(230px, 100vw - 2.5rem) - 1.8rem - 2px);
+  margin-top: 0.5rem;
   list-style: none;
   display: flex;
   flex-direction: column;
@@ -377,14 +398,77 @@ onUnmounted(() => {
   }
 }
 
-/* Vue Animations */
-.toc-expand-enter-active,
-.toc-expand-leave-active {
-  transition: opacity 0.25s ease, transform 0.25s ease;
+/* Collapse / expand */
+.toc-wrapper.is-collapsed {
+  .toc-container {
+    width: 52px;
+  }
+
+  .toc-body {
+    grid-template-rows: 0fr;
+    visibility: hidden;
+  }
+
+  .toc-title,
+  .toc-item {
+    opacity: 0;
+    transform: translateX(8px);
+  }
+
+  .toggle-btn {
+    width: 0;
+    opacity: 0;
+  }
+
+  .toggle-caret {
+    transform: rotate(180deg);
+  }
 }
-.toc-expand-enter-from,
-.toc-expand-leave-to {
-  opacity: 0;
-  transform: translateY(-6px);
+
+.toc-wrapper.is-ready {
+  .toc-container {
+    transition: width var(--toc-duration) var(--toc-ease), border-color $transition-fast;
+  }
+
+  .toc-body {
+    transition: grid-template-rows var(--toc-duration) var(--toc-ease), visibility 0s;
+  }
+
+  .toc-title,
+  .toc-item {
+    transition: opacity 0.25s ease, transform var(--toc-duration) var(--toc-ease);
+  }
+
+  // Items cascade in when expanding
+  .toc-item {
+    transition-delay: calc(0.06s + var(--item-index) * 0.035s);
+  }
+
+  .toggle-btn {
+    transition: width var(--toc-duration) var(--toc-ease), opacity 0.2s ease, color $transition-fast, background-color $transition-fast;
+  }
+
+  .toggle-caret {
+    transition: transform var(--toc-duration) var(--toc-ease);
+  }
+
+  // Collapsing: fade together, and hide only once the panel has closed
+  &.is-collapsed {
+    .toc-body {
+      transition: grid-template-rows var(--toc-duration) var(--toc-ease), visibility 0s var(--toc-duration);
+    }
+
+    .toc-title,
+    .toc-item {
+      transition-delay: 0s;
+      transition-duration: 0.18s, var(--toc-duration);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toc-wrapper * {
+    transition: none !important;
+  }
 }
 </style>
