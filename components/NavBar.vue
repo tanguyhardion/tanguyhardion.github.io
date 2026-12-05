@@ -82,7 +82,7 @@
   </header>
 
   <!-- Mobile Floating Bottom Navigation -->
-  <nav class="bottom-nav" aria-label="Main navigation">
+  <nav class="bottom-nav" aria-label="Main navigation" :style="{ '--nav-dot-color': activeTheme.hex }">
     <NuxtLink
       v-for="item in navItems"
       :key="item.to"
@@ -113,10 +113,12 @@ import { computed } from 'vue';
 import { useRoute } from 'vue-router';
 import { Icon } from '@iconify/vue';
 import { useLanguage } from '~/composables/useLanguage';
+import { useBacklight } from '~/composables/useBacklight';
 import { contact } from '~/data/portfolioData';
 
 const { currentLang, toggleLanguage, t } = useLanguage();
 const route = useRoute();
+const { activeTheme } = useBacklight();
 
 const navItems = computed(() => [
   { to: '/', label: t.value.nav.home, icon: 'ph:house-bold', iconActive: 'ph:house-fill' },
@@ -336,7 +338,7 @@ const isActive = (to: string) =>
       height: 4px;
       margin-left: -2px;
       border-radius: $radius-full;
-      background: #FF3B5C;
+      background: var(--nav-dot-color);
     }
   }
 }
