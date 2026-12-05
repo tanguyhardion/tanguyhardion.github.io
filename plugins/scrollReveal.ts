@@ -4,7 +4,8 @@ export default defineNuxtPlugin((nuxtApp) => {
   const observerMap = new WeakMap<Element, IntersectionObserver>();
 
   nuxtApp.vueApp.directive('reveal', {
-    mounted(el: HTMLElement, binding: DirectiveBinding) {
+    // Hide before insertion, so the element never shows and then fades out
+    beforeMount(el: HTMLElement, binding: DirectiveBinding) {
       // Default animation type class
       const animationType = binding.arg || 'fade-up'; // e.g. v-reveal:fade-up or v-reveal:scale
       el.classList.add('reveal-element', `reveal-${animationType}`);
@@ -32,7 +33,8 @@ export default defineNuxtPlugin((nuxtApp) => {
           });
         },
         {
-          threshold: 0.1,
+          // Any visible part counts: a ratio never fires early enough on cards taller than the screen
+          threshold: 0,
           rootMargin: '0px 0px -50px 0px',
         }
       );
