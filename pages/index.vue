@@ -93,6 +93,13 @@ const tocItems = computed<TocItem[]>(() => [
   }
 }
 
+// Stacked layout: pull the solar system up so its top peeks above the fold
+@media (max-width: 900px) {
+  .hero-visual {
+    margin-top: -4.5rem;
+  }
+}
+
 .hero-content {
   .hero-greeting {
     font-size: clamp(2.5rem, 5vw, 4.2rem);
