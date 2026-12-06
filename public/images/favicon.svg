@@ -1,13 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" width="100%" height="100%">
-  <!-- Circular background -->
-  <circle cx="250" cy="250" r="230" fill="#f0ede6" />
-  
-  <!-- Text Elements (Grouped and visually centered) -->
-  <g font-family="'Times New Roman', Times, serif" fill="#363835" dominant-baseline="central">
-    <!-- "T" -->
-    <text x="165" y="235" font-size="340" text-anchor="middle">T</text>
-    
-    <!-- "H" -->
-    <text x="315" y="275" font-size="290" text-anchor="middle">H</text>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="100%" height="100%">
+  <!-- White disc -->
+  <circle cx="32" cy="32" r="31" fill="#F3F4F6" />
+  <!-- "T", drawn as two bars so it needs no font -->
+  <rect x="12" y="16" width="30" height="7.5" rx="1" fill="#0B0B12" />
+  <rect x="23.25" y="16" width="7.5" height="32" rx="1" fill="#0B0B12" />
+  <!-- Crimson full stop -->
+  <circle cx="47" cy="42.5" r="5.5" fill="#FF3B5C" />
 </svg>
