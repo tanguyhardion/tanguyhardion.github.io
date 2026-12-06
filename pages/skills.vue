@@ -45,12 +45,17 @@ const tocItems = computed<TocItem[]>(() =>
 
 <style lang="scss" scoped>
 .skills-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 1.75rem;
+  // Masonry-style: two columns, cards flow under each other with no row gaps
+  column-count: 2;
+  column-gap: 1.75rem;
+
+  > * {
+    break-inside: avoid;
+    margin-bottom: 1.75rem;
+  }
 
   @media (max-width: 820px) {
-    grid-template-columns: 1fr;
+    column-count: 1;
   }
 }
 </style>

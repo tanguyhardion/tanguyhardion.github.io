@@ -1300,11 +1300,6 @@
         },
         {
           "icon": null,
-          "name": "Data Modeling",
-          "showOnWebsite": true
-        },
-        {
-          "icon": null,
           "name": "Medallion Architecture",
           "showOnWebsite": true
         },
@@ -1316,16 +1311,6 @@
         {
           "icon": null,
           "name": "Data Engineering",
-          "showOnWebsite": true
-        },
-        {
-          "icon": null,
-          "name": "Regex",
-          "showOnWebsite": true
-        },
-        {
-          "icon": null,
-          "name": "PDF Parsing",
           "showOnWebsite": true
         },
         {
@@ -1403,32 +1388,12 @@
         },
         {
           "icon": null,
-          "name": "Dataset Engineering",
-          "showOnWebsite": true
-        },
-        {
-          "icon": "simple-icons:googlecolab",
-          "name": "Google Colab",
-          "showOnWebsite": true
-        },
-        {
-          "icon": null,
           "name": "Machine Learning",
           "showOnWebsite": true
         },
         {
           "icon": null,
           "name": "Deep Learning",
-          "showOnWebsite": true
-        },
-        {
-          "icon": null,
-          "name": "Azure OpenAI",
-          "showOnWebsite": true
-        },
-        {
-          "icon": null,
-          "name": "LLM APIs",
           "showOnWebsite": true
         },
         {
@@ -1462,6 +1427,29 @@
       "show_on_website": true
     },
     {
+      "id": "ai-assisted-tools",
+      "icon": "ph:sparkle-bold",
+      "name": {
+        "en": "AI-Assisted Tools",
+        "fr": "Outils Assistés par IA"
+      },
+      "skills": [
+        {
+          "icon": "simple-icons:claude",
+          "name": "Claude Code",
+          "showOnWebsite": true
+        },
+        {
+          "icon": "simple-icons:google",
+          "name": "Google Antigravity",
+          "showOnWebsite": true
+        }
+      ],
+      "is_static": false,
+      "sort_order": 2,
+      "show_on_website": true
+    },
+    {
       "id": "dataviz-bi",
       "icon": "ph:chart-bar-bold",
       "name": {
@@ -1470,26 +1458,6 @@
       },
       "skills": [
         {
-          "icon": null,
-          "name": "Sigma.js",
-          "showOnWebsite": true
-        },
-        {
-          "icon": null,
-          "name": "Graphology",
-          "showOnWebsite": true
-        },
-        {
-          "icon": null,
-          "name": "ForceAtlas2",
-          "showOnWebsite": true
-        },
-        {
-          "icon": null,
-          "name": "Dagre",
-          "showOnWebsite": true
-        },
-        {
           "icon": "ph:graph-bold",
           "name": "Graph Theory",
           "showOnWebsite": true
@@ -1497,11 +1465,6 @@
         {
           "icon": "ph:chart-line-up-bold",
           "name": "Data Visualization",
-          "showOnWebsite": true
-        },
-        {
-          "icon": "simple-icons:leaflet",
-          "name": "Leaflet",
           "showOnWebsite": true
         },
         {
@@ -1515,18 +1478,23 @@
           "showOnWebsite": true
         },
         {
+          "icon": "simple-icons:tableau",
+          "name": "Tableau",
+          "showOnWebsite": true
+        },
+        {
           "icon": null,
           "name": "Business Intelligence (BI)",
           "showOnWebsite": true
         },
         {
           "icon": "simple-icons:microsoftexcel",
-          "name": "Excel (Advanced)",
+          "name": "Excel",
           "showOnWebsite": true
         }
       ],
       "is_static": false,
-      "sort_order": 2,
+      "sort_order": 3,
       "show_on_website": true
     },
     {
@@ -1569,7 +1537,7 @@
         },
         {
           "icon": null,
-          "name": "Data Integration & Interoperability",
+          "name": "Data Integration",
           "showOnWebsite": true
         },
         {
@@ -1594,7 +1562,7 @@
         }
       ],
       "is_static": false,
-      "sort_order": 3,
+      "sort_order": 4,
       "show_on_website": true
     },
     {
@@ -1627,6 +1595,11 @@
         },
         {
           "icon": null,
+          "name": "Strategic Planning",
+          "showOnWebsite": true
+        },
+        {
+          "icon": null,
           "name": "Prioritization Frameworks",
           "showOnWebsite": true
         },
@@ -1637,22 +1610,12 @@
         },
         {
           "icon": null,
-          "name": "BI Transformation",
+          "name": "As-Is Assessment",
           "showOnWebsite": true
         },
         {
           "icon": null,
-          "name": "Report Inventory",
-          "showOnWebsite": true
-        },
-        {
-          "icon": null,
-          "name": "Consulting / Client Management",
-          "showOnWebsite": true
-        },
-        {
-          "icon": null,
-          "name": "Current/Target State Mapping",
+          "name": "Target State Definition",
           "showOnWebsite": true
         },
         {
@@ -1667,50 +1630,12 @@
         },
         {
           "icon": null,
-          "name": "Strategic Planning",
-          "showOnWebsite": true
-        },
-        {
-          "icon": null,
           "name": "Project Management",
           "showOnWebsite": true
-        }
-      ],
-      "is_static": false,
-      "sort_order": 4,
-      "show_on_website": true
-    },
-    {
-      "id": "compliance-regulatory",
-      "icon": "ph:scales-bold",
-      "name": {
-        "en": "Compliance & Regulatory",
-        "fr": "Conformité & Réglementaire"
-      },
-      "skills": [
+        },
         {
           "icon": null,
           "name": "BCBS 239",
-          "showOnWebsite": true
-        },
-        {
-          "icon": null,
-          "name": "Regulatory Compliance",
-          "showOnWebsite": true
-        },
-        {
-          "icon": null,
-          "name": "FINREP",
-          "showOnWebsite": true
-        },
-        {
-          "icon": null,
-          "name": "COREP",
-          "showOnWebsite": true
-        },
-        {
-          "icon": null,
-          "name": "Risk Data Aggregation",
           "showOnWebsite": true
         }
       ],
@@ -1737,8 +1662,8 @@
           "showOnWebsite": true
         },
         {
-          "icon": null,
-          "name": "Code Refactoring",
+          "icon": "simple-icons:azuredevops",
+          "name": "Azure DevOps",
           "showOnWebsite": true
         },
         {
@@ -1752,43 +1677,8 @@
           "showOnWebsite": true
         },
         {
-          "icon": null,
-          "name": "Scripting",
-          "showOnWebsite": true
-        },
-        {
           "icon": "simple-icons:apachemaven",
           "name": "Maven",
-          "showOnWebsite": true
-        },
-        {
-          "icon": null,
-          "name": "RPM",
-          "showOnWebsite": true
-        },
-        {
-          "icon": null,
-          "name": "Yum",
-          "showOnWebsite": true
-        },
-        {
-          "icon": "simple-icons:linux",
-          "name": "Linux Packaging",
-          "showOnWebsite": true
-        },
-        {
-          "icon": null,
-          "name": "XML Schema Design",
-          "showOnWebsite": true
-        },
-        {
-          "icon": null,
-          "name": "Full-Stack Development",
-          "showOnWebsite": true
-        },
-        {
-          "icon": "simple-icons:fastapi",
-          "name": "FastAPI",
           "showOnWebsite": true
         },
         {
@@ -1856,7 +1746,7 @@
         },
         {
           "icon": "simple-icons:nuxtdotjs",
-          "name": "Vue 3 / Nuxt",
+          "name": "Vue 4 / Nuxt",
           "showOnWebsite": true
         },
         {
@@ -1867,11 +1757,6 @@
         {
           "icon": null,
           "name": "WPF / XAML",
-          "showOnWebsite": true
-        },
-        {
-          "icon": null,
-          "name": "Shiny",
           "showOnWebsite": true
         }
       ],
@@ -1923,26 +1808,6 @@
         {
           "icon": null,
           "name": "Asset & Investment Management",
-          "showOnWebsite": true
-        },
-        {
-          "icon": null,
-          "name": "Portfolio Risk & Performance Reporting",
-          "showOnWebsite": true
-        },
-        {
-          "icon": null,
-          "name": "Healthcare Software",
-          "showOnWebsite": true
-        },
-        {
-          "icon": null,
-          "name": "Critical Infrastructure Systems",
-          "showOnWebsite": true
-        },
-        {
-          "icon": null,
-          "name": "Public Sector",
           "showOnWebsite": true
         },
         {
