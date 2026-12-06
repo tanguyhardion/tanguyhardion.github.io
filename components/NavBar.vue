@@ -122,11 +122,11 @@ const { activeTheme } = useBacklight();
 
 const navItems = computed(() => [
   { to: '/', label: t.value.nav.home, icon: 'ph:house-bold', iconActive: 'ph:house-fill' },
-  { to: '/academics', label: t.value.nav.academics, icon: 'ph:graduation-cap-bold', iconActive: 'ph:graduation-cap-fill' },
+  { to: '/academics', label: t.value.nav.academics, icon: 'ph:student-bold', iconActive: 'ph:student-fill' },
   { to: '/experience', label: t.value.nav.experience, icon: 'ph:briefcase-bold', iconActive: 'ph:briefcase-fill' },
-  { to: '/projects', label: t.value.nav.projects, icon: 'ph:folder-simple-bold', iconActive: 'ph:folder-simple-fill' },
+  { to: '/projects', label: t.value.nav.projects, icon: 'ph:rocket-launch-bold', iconActive: 'ph:rocket-launch-fill' },
   { to: '/skills', label: t.value.nav.skills, icon: 'ph:lightning-bold', iconActive: 'ph:lightning-fill' },
-  { to: '/more', label: t.value.nav.more, icon: 'ph:dots-three-circle-bold', iconActive: 'ph:dots-three-circle-fill' }
+  { to: '/more', label: t.value.nav.more, icon: 'ph:folder-user-bold', iconActive: 'ph:folder-user-fill' }
 ]);
 
 const isActive = (to: string) =>
