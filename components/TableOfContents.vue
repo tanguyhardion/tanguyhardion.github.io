@@ -82,7 +82,9 @@ const activeId = ref<string>('');
 // Transitions stay off until the saved state is applied, so it doesn't animate on page load
 const isReady = ref(false);
 
-const STORAGE_KEY = 'toc_mobile_collapsed';
+// Collapsed or expanded, the choice sticks across pages and visits on every screen size.
+const STORAGE_KEY = 'toc_collapsed';
+const LEGACY_STORAGE_KEY = 'toc_mobile_collapsed'; // mobile-only key from before
 
 const computedTitle = computed(() => {
   if (props.title) return props.title;
@@ -101,31 +103,25 @@ const resolvedAccentColor = computed(() => {
   return colorMap[props.accentColor] || props.accentColor || '#FF3B5C';
 });
 
-const checkIsMobile = () => {
-  if (!import.meta.client) return false;
-  return window.innerWidth <= 1200;
-};
-
 const applyCollapsedState = () => {
   if (!import.meta.client) return;
-  if (checkIsMobile()) {
-    const saved = localStorage.getItem(STORAGE_KEY);
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY) ?? localStorage.getItem(LEGACY_STORAGE_KEY);
     if (saved !== null) {
       isCollapsed.value = saved === 'true';
     }
-  } else {
-    isCollapsed.value = false;
+  } catch {
+    // ignore storage errors
   }
 };
 
 const toggleCollapse = () => {
   isCollapsed.value = !isCollapsed.value;
-  if (checkIsMobile() && import.meta.client) {
-    try {
-      localStorage.setItem(STORAGE_KEY, String(isCollapsed.value));
-    } catch {
-      // ignore storage errors
-    }
+  if (!import.meta.client) return;
+  try {
+    localStorage.setItem(STORAGE_KEY, String(isCollapsed.value));
+  } catch {
+    // ignore storage errors
   }
 };
 
@@ -140,15 +136,6 @@ const scrollTo = (id: string) => {
 };
 
 let observer: IntersectionObserver | null = null;
-let wasMobile = false;
-
-const handleResize = () => {
-  const mobileNow = checkIsMobile();
-  if (mobileNow !== wasMobile) {
-    wasMobile = mobileNow;
-    applyCollapsedState();
-  }
-};
 
 const setupObserver = () => {
   if (observer) {
@@ -181,9 +168,7 @@ const setupObserver = () => {
 
 onMounted(() => {
   if (import.meta.client) {
-    wasMobile = checkIsMobile();
     applyCollapsedState();
-    window.addEventListener('resize', handleResize);
     requestAnimationFrame(() => requestAnimationFrame(() => { isReady.value = true; }));
   }
   setTimeout(() => {
@@ -199,9 +184,6 @@ watch(() => props.items, () => {
 }, { deep: true });
 
 onUnmounted(() => {
-  if (import.meta.client) {
-    window.removeEventListener('resize', handleResize);
-  }
   if (observer) {
     observer.disconnect();
   }
