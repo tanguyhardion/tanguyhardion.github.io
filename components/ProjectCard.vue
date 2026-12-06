@@ -1,27 +1,27 @@
 <template>
   <div :id="id" class="project-card glass-card">
     <div class="card-header">
-      <span class="context-pill" :class="project.context.toLowerCase()">
-        {{ project.contextLabel[currentLang] }}
-      </span>
+      <span v-if="repo.language" class="context-pill">{{ repo.language }}</span>
       <div class="meta-stats">
-        <span class="stat-item" title="Team size">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
-          {{ project.teamSize }} {{ project.teamSize === 1 ? 'Dev' : 'Devs' }}
+        <span v-if="repo.stars > 0" class="stat-item" title="Stars">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          {{ repo.stars }}
         </span>
-        <span class="stat-item" title="Duration">
+        <span class="stat-item" :title="t.projects.updated">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>
-          {{ project.duration[currentLang] }}
+          {{ t.projects.updated }} {{ updatedLabel }}
         </span>
       </div>
     </div>
 
-    <h3 class="project-title">{{ project.title }}</h3>
-    <p class="project-description">{{ project.shortDescription[currentLang] }}</p>
+    <h3 class="project-title">{{ repo.name }}</h3>
+    <p class="project-description" :class="{ empty: !repo.description }">
+      {{ repo.description || t.projects.noDescription }}
+    </p>
 
-    <!-- Tag list -->
-    <div class="tag-list">
-      <span v-for="tag in project.tags" :key="tag" class="project-tag">
+    <!-- Topics -->
+    <div v-if="repo.topics.length" class="tag-list">
+      <span v-for="tag in repo.topics" :key="tag" class="project-tag">
         {{ tag }}
       </span>
     </div>
@@ -29,8 +29,8 @@
     <!-- Actions / Links -->
     <div class="card-actions">
       <a
-        v-if="project.repoUrl"
-        :href="project.repoUrl"
+        v-if="repo.url"
+        :href="repo.url"
         target="_blank"
         rel="noopener noreferrer"
         class="action-btn outline"
@@ -41,8 +41,8 @@
         {{ t.projects.viewRepo }}
       </a>
       <a
-        v-if="project.demoUrl"
-        :href="project.demoUrl"
+        v-if="repo.homepage"
+        :href="repo.homepage"
         target="_blank"
         rel="noopener noreferrer"
         class="action-btn primary"
@@ -59,15 +59,24 @@
 </template>
 
 <script setup lang="ts">
-import type { ProjectItem } from '~/types/portfolio';
+import { computed } from 'vue';
+import type { RepoItem } from '~/types/portfolio';
 import { useLanguage } from '~/composables/useLanguage';
 
-defineProps<{
+const props = defineProps<{
   id?: string;
-  project: ProjectItem;
+  repo: RepoItem;
 }>();
 
 const { currentLang, t } = useLanguage();
+
+/** Last push as "Dec 2026" / "déc. 2026". */
+const updatedLabel = computed(() =>
+  new Date(props.repo.pushedAt).toLocaleDateString(currentLang.value === 'fr' ? 'fr-FR' : 'en-US', {
+    month: 'short',
+    year: 'numeric'
+  })
+);
 </script>
 
 <style lang="scss" scoped>
@@ -87,6 +96,7 @@ const { currentLang, t } = useLanguage();
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 0.75rem;
   margin-bottom: 1.25rem;
 }
 
@@ -102,6 +112,7 @@ const { currentLang, t } = useLanguage();
 
 .meta-stats {
   display: flex;
+  margin-left: auto;
   align-items: center;
   gap: 0.75rem;
   font-size: 0.775rem;
@@ -127,6 +138,11 @@ const { currentLang, t } = useLanguage();
   line-height: 1.6;
   margin-bottom: 1.5rem;
   flex-grow: 1;
+
+  &.empty {
+    font-style: italic;
+    color: $text-dark;
+  }
 }
 
 .tag-list {

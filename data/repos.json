@@ -1,0 +1,258 @@
+{
+  "user": "tanguyhardion",
+  "repos": [
+    {
+      "name": "moodly",
+      "description": "A lightweight mood tracking app with daily check-ins, analytics, and habit tracking. Nuxt frontend, serverless Vercel backend.",
+      "url": "https://github.com/tanguyhardion/moodly",
+      "homepage": "https://tanguyhardion.github.io/moodly/",
+      "language": "Vue",
+      "topics": [],
+      "stars": 0,
+      "pushedAt": "2026-12-05T20:49:20Z"
+    },
+    {
+      "name": "origin",
+      "description": "A mobile-first app for sending original photos and videos directly between devices on the same network via WebRTC.",
+      "url": "https://github.com/tanguyhardion/origin",
+      "homepage": "https://tanguyhardion.github.io/origin/",
+      "language": "JavaScript",
+      "topics": [],
+      "stars": 0,
+      "pushedAt": "2026-11-27T22:12:29Z"
+    },
+    {
+      "name": "geography-guessing",
+      "description": "A Vue.js geography learning website with interactive game modes to test your knowledge of French departments, world countries, cities, and capitals.",
+      "url": "https://github.com/tanguyhardion/geography-guessing",
+      "homepage": "https://tanguyhardion.github.io/geography-guessing/",
+      "language": "TypeScript",
+      "topics": [],
+      "stars": 0,
+      "pushedAt": "2026-11-15T23:18:50Z"
+    },
+    {
+      "name": "file-vault",
+      "description": "A Flutter app for securely storing, encrypting, editing, and reading files.",
+      "url": "https://github.com/tanguyhardion/file-vault",
+      "homepage": "https://tanguyhardion.github.io/file-vault/",
+      "language": "Dart",
+      "topics": [
+        "encryption-decryption",
+        "file-encryption",
+        "flutter"
+      ],
+      "stars": 0,
+      "pushedAt": "2026-11-09T23:40:41Z"
+    },
+    {
+      "name": "spotify-history-explorer",
+      "description": "A browser-based tool for analyzing Spotify streaming history. Upload your Spotify export data to view interactive charts, filter plays by date/artist/track, and browse your listening history. All data processing occurs locally in the browser.",
+      "url": "https://github.com/tanguyhardion/spotify-history-explorer",
+      "homepage": "https://tanguyhardion.github.io/spotify-history-explorer/",
+      "language": "TypeScript",
+      "topics": [],
+      "stars": 3,
+      "pushedAt": "2026-10-31T15:41:48Z"
+    },
+    {
+      "name": "punching-leaderboard",
+      "description": "A leaderboard application for tracking punching records and scores. Built with Nuxt, hosted on Vercel.",
+      "url": "https://github.com/tanguyhardion/punching-leaderboard",
+      "homepage": "https://punching-leaderboard.vercel.app",
+      "language": "Vue",
+      "topics": [],
+      "stars": 0,
+      "pushedAt": "2026-10-31T10:47:36Z"
+    },
+    {
+      "name": "timegraph",
+      "description": null,
+      "url": "https://github.com/tanguyhardion/timegraph",
+      "homepage": "https://timegraph-workspace.vercel.app/",
+      "language": "TypeScript",
+      "topics": [],
+      "stars": 0,
+      "pushedAt": "2026-09-30T21:05:27Z"
+    },
+    {
+      "name": "silo",
+      "description": "French asset valuation and evidence-tracking platform with historical marketplace data, valuations, and full audit trails. Built with Next.js. Hosted on Vercel.",
+      "url": "https://github.com/tanguyhardion/silo",
+      "homepage": "https://silo-workspace.vercel.app",
+      "language": "TypeScript",
+      "topics": [],
+      "stars": 0,
+      "pushedAt": "2026-09-27T21:03:06Z"
+    },
+    {
+      "name": "flight-tracker",
+      "description": "Real-time flight tracker that monitors flights to any airport and sends Gmail alerts with FlightRadar24 links when flights are detected.",
+      "url": "https://github.com/tanguyhardion/flight-tracker",
+      "homepage": null,
+      "language": "Python",
+      "topics": [],
+      "stars": 0,
+      "pushedAt": "2026-08-23T17:12:11Z"
+    },
+    {
+      "name": "trend-tracker",
+      "description": "Simple Python trend tracker that scrapes US trends from trends24.in and emails a clean summary with timestamps via Gmail.",
+      "url": "https://github.com/tanguyhardion/trend-tracker",
+      "homepage": null,
+      "language": "Python",
+      "topics": [],
+      "stars": 0,
+      "pushedAt": "2026-08-23T17:11:30Z"
+    },
+    {
+      "name": "content",
+      "description": null,
+      "url": "https://github.com/tanguyhardion/content",
+      "homepage": "https://tanguyhardion.github.io/content/",
+      "language": "JavaScript",
+      "topics": [],
+      "stars": 0,
+      "pushedAt": "2026-05-27T18:37:53Z"
+    },
+    {
+      "name": "borelli",
+      "description": null,
+      "url": "https://github.com/tanguyhardion/borelli",
+      "homepage": "https://tanguyhardion.github.io/borelli/",
+      "language": "TypeScript",
+      "topics": [],
+      "stars": 0,
+      "pushedAt": "2024-07-12T14:04:20Z"
+    },
+    {
+      "name": "cifar100-cnn",
+      "description": "Deep learning project on the CIFAR-100 dataset, using a CNN in TensorFlow.",
+      "url": "https://github.com/tanguyhardion/cifar100-cnn",
+      "homepage": null,
+      "language": "Jupyter Notebook",
+      "topics": [
+        "computer-vision",
+        "deep-learning",
+        "keras",
+        "tensorflow"
+      ],
+      "stars": 0,
+      "pushedAt": "2024-06-22T13:13:12Z"
+    },
+    {
+      "name": "pe-ia-p24",
+      "description": "Student project tackling the history, the environmental impact and the ethics of artificial intelligence. This repository is used by Obsidian Git to backup the project's Obsidian Vault.",
+      "url": "https://github.com/tanguyhardion/pe-ia-p24",
+      "homepage": "https://tanguyhardion.github.io/obsidian-renderer",
+      "language": null,
+      "topics": [
+        "ai",
+        "artificial-intelligence",
+        "social-sciences"
+      ],
+      "stars": 0,
+      "pushedAt": "2024-06-16T16:48:14Z"
+    },
+    {
+      "name": "obsidian-renderer",
+      "description": "Web renderer of files in GitHub repositories used by Obsidian Git. Developed with Next.js.",
+      "url": "https://github.com/tanguyhardion/obsidian-renderer",
+      "homepage": "https://tanguyhardion.github.io/obsidian-renderer/",
+      "language": "TypeScript",
+      "topics": [],
+      "stars": 0,
+      "pushedAt": "2024-06-10T11:01:57Z"
+    },
+    {
+      "name": "tsp-solver",
+      "description": "Java program designed to solve the traveling salesman problem (TSP problem) using various operational research algorithms.",
+      "url": "https://github.com/tanguyhardion/tsp-solver",
+      "homepage": null,
+      "language": "Java",
+      "topics": [
+        "traveling-salesman-problem"
+      ],
+      "stars": 0,
+      "pushedAt": "2024-03-23T17:42:12Z"
+    },
+    {
+      "name": "hybrid-encryption",
+      "description": "Java program demonstrating an AES secret key exchange, encrypted with RSA, between A and B, followed by messages and replies encrypted using the secret key.",
+      "url": "https://github.com/tanguyhardion/hybrid-encryption",
+      "homepage": null,
+      "language": "Java",
+      "topics": [
+        "encryption-decryption",
+        "java",
+        "rsa"
+      ],
+      "stars": 1,
+      "pushedAt": "2024-02-25T21:07:20Z"
+    },
+    {
+      "name": "cru-parser",
+      "description": "JavaScript parser for CRU files, text files representing course schedules.",
+      "url": "https://github.com/tanguyhardion/cru-parser",
+      "homepage": null,
+      "language": "JavaScript",
+      "topics": [
+        "cru-format",
+        "parser"
+      ],
+      "stars": 0,
+      "pushedAt": "2023-09-07T21:32:40Z"
+    },
+    {
+      "name": "wargame-ui",
+      "description": "User interface of a war board game in HTML, CSS and JavaScript.",
+      "url": "https://github.com/tanguyhardion/wargame-ui",
+      "homepage": "https://tanguyhardion.github.io/wargame-ui/",
+      "language": "JavaScript",
+      "topics": [
+        "game-ui",
+        "javascript"
+      ],
+      "stars": 0,
+      "pushedAt": "2023-06-13T17:34:44Z"
+    },
+    {
+      "name": "scrud-pet-manager",
+      "description": "SCRUD website using data such as name, age and owner from a MySQL database.",
+      "url": "https://github.com/tanguyhardion/scrud-pet-manager",
+      "homepage": null,
+      "language": "PHP",
+      "topics": [
+        "bootstrap",
+        "crud-website",
+        "mysql",
+        "php"
+      ],
+      "stars": 0,
+      "pushedAt": "2023-04-19T07:42:04Z"
+    },
+    {
+      "name": "cest-du-brutal",
+      "description": "C'est du brutal ! A two-player video game with a Swing-based GUI written in Java, using the MVC design pattern.",
+      "url": "https://github.com/tanguyhardion/cest-du-brutal",
+      "homepage": null,
+      "language": "Java",
+      "topics": [
+        "swing-gui",
+        "video-game"
+      ],
+      "stars": 0,
+      "pushedAt": "2023-04-02T13:20:09Z"
+    },
+    {
+      "name": "sql-data-generator",
+      "description": "Python random data generator for insertion into the SQL database of a fictive library.",
+      "url": "https://github.com/tanguyhardion/sql-data-generator",
+      "homepage": null,
+      "language": "Python",
+      "topics": [],
+      "stars": 0,
+      "pushedAt": "2023-03-23T22:05:03Z"
+    }
+  ]
+}

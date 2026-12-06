@@ -38,12 +38,11 @@ export interface TranslationStrings {
   projects: {
     title: string;
     subtitle: string;
-    allContexts: string;
-    filterBy: string;
-    teamSize: string;
-    duration: string;
+    allLanguages: string;
     viewRepo: string;
     liveDemo: string;
+    updated: string;
+    noDescription: string;
   };
   skills: {
     title: string;
@@ -78,7 +77,6 @@ export interface AcademicItem {
   gpa?: string;
   fieldOfStudy: { en: string; fr: string };
   courses: { en: string[]; fr: string[] };
-  linkedProjects?: string[]; // IDs of project
   logoUrl?: string;
   honors?: { en: string; fr: string };
 }
@@ -95,7 +93,6 @@ export interface ExperienceItem {
   achievements: { en: string[]; fr: string[] };
   engagements?: ExperienceEngagement[]; // Per-project breakdown (e.g., consulting missions)
   technologies: string[];
-  linkedProjects?: string[];
 }
 
 export interface ExperienceEngagement {
@@ -105,21 +102,16 @@ export interface ExperienceEngagement {
   bullets: { en: string[]; fr: string[] };
 }
 
-export type ProjectContext = 'School' | 'Work' | 'Personal';
-
-export interface ProjectItem {
-  id: string;
-  title: string;
-  context: ProjectContext;
-  contextLabel: { en: string; fr: string };
-  teamSize: number;
-  duration: { en: string; fr: string };
-  shortDescription: { en: string; fr: string };
-  fullDescription: { en: string; fr: string };
-  tags: string[];
-  repoUrl?: string;
-  demoUrl?: string;
-  featured?: boolean;
+/** A public GitHub repository, as shown on the projects page. */
+export interface RepoItem {
+  name: string;
+  description: string | null;
+  url: string;
+  homepage: string | null;
+  language: string | null;
+  topics: string[];
+  stars: number;
+  pushedAt: string;
 }
 
 export interface SkillCategory {

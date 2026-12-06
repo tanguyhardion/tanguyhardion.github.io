@@ -11,45 +11,33 @@
         <p class="page-subtitle">{{ t.projects.subtitle }}</p>
       </header>
 
-      <!-- Context Filter Buttons -->
+      <!-- Language Filter Buttons -->
       <div id="filter-bar" class="filter-bar" v-reveal:fade-up="100">
         <button
           class="filter-btn"
           :class="{ active: activeFilter === 'ALL' }"
           @click="activeFilter = 'ALL'"
         >
-          {{ t.projects.allContexts }}
+          {{ t.projects.allLanguages }}
         </button>
         <button
+          v-for="lang in languages"
+          :key="lang"
           class="filter-btn"
-          :class="{ active: activeFilter === 'Personal' }"
-          @click="activeFilter = 'Personal'"
+          :class="{ active: activeFilter === lang }"
+          @click="activeFilter = lang"
         >
-          Personal
-        </button>
-        <button
-          class="filter-btn"
-          :class="{ active: activeFilter === 'Work' }"
-          @click="activeFilter = 'Work'"
-        >
-          Work
-        </button>
-        <button
-          class="filter-btn"
-          :class="{ active: activeFilter === 'School' }"
-          @click="activeFilter = 'School'"
-        >
-          School
+          {{ lang }}
         </button>
       </div>
 
       <!-- Projects Grid -->
       <div class="projects-grid">
         <ProjectCard
-          v-for="(project, idx) in filteredProjects"
-          :key="project.id"
-          :id="'proj-' + project.id"
-          :project="project"
+          v-for="(repo, idx) in filteredRepos"
+          :key="repo.name"
+          :id="'proj-' + repo.name"
+          :repo="repo"
           v-reveal:fade-up="(idx % 2) * 120"
         />
       </div>
@@ -58,28 +46,35 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed } from 'vue';
+import { ref, computed, onMounted } from 'vue';
 import { Icon } from '@iconify/vue';
 import { useLanguage } from '~/composables/useLanguage';
-import { projectsData } from '~/data/portfolioData';
-import type { ProjectContext } from '~/types/portfolio';
+import { repos, refreshRepos } from '~/data/githubRepos';
 import ProjectCard from '~/components/ProjectCard.vue';
 import TableOfContents, { type TocItem } from '~/components/TableOfContents.vue';
 
-const { currentLang, t } = useLanguage();
-const activeFilter = ref<ProjectContext | 'ALL'>('ALL');
+const { t } = useLanguage();
+const activeFilter = ref<string>('ALL');
 
-const filteredProjects = computed(() => {
-  if (activeFilter.value === 'ALL') {
-    return projectsData;
-  }
-  return projectsData.filter(p => p.context === activeFilter.value);
+onMounted(refreshRepos);
+
+/** Languages present in the repos, most used first. */
+const languages = computed(() => {
+  const counts = new Map<string, number>();
+  for (const r of repos.value) if (r.language) counts.set(r.language, (counts.get(r.language) ?? 0) + 1);
+  return [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([l]) => l);
 });
 
+const filteredRepos = computed(() =>
+  activeFilter.value === 'ALL'
+    ? repos.value
+    : repos.value.filter(r => r.language === activeFilter.value)
+);
+
 const tocItems = computed<TocItem[]>(() =>
-  filteredProjects.value.map(p => ({
-    id: `proj-${p.id}`,
-    label: p.title,
+  filteredRepos.value.map(r => ({
+    id: `proj-${r.name}`,
+    label: r.name,
     icon: 'ph:code-bold'
   }))
 );

@@ -3,12 +3,13 @@
   "type": "module",
   "private": true,
   "scripts": {
-    "build": "node scripts/fetch-profile.mjs && nuxt build",
+    "build": "node scripts/fetch-profile.mjs && node scripts/fetch-repos.mjs && nuxt build",
     "dev": "nuxt dev",
-    "generate": "node scripts/fetch-profile.mjs && nuxt generate",
+    "generate": "node scripts/fetch-profile.mjs && node scripts/fetch-repos.mjs && nuxt generate",
     "preview": "nuxt preview",
     "postinstall": "nuxt prepare",
-    "fetch-profile": "node scripts/fetch-profile.mjs"
+    "fetch-profile": "node scripts/fetch-profile.mjs",
+    "fetch-repos": "node scripts/fetch-repos.mjs"
   },
   "dependencies": {
     "@iconify/vue": "^5.0.1",

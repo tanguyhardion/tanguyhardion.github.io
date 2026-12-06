@@ -59,8 +59,10 @@ jobs:
       - name: Install dependencies
         run: npm ci || npm install
 
-      - name: Build with Nuxt (fetches profile from Supabase first)
+      - name: Build with Nuxt (fetches profile from Supabase and repos from GitHub first)
         run: npm run generate
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3

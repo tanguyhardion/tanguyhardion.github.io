@@ -2,7 +2,6 @@ import type {
   TranslationStrings,
   AcademicItem,
   ExperienceItem,
-  ProjectItem,
   SkillCategory,
   LanguageSkill,
   ResumeFormat,
@@ -11,6 +10,7 @@ import type {
 
 import { calculateYearsOfExperience } from '~/utils/dateUtils';
 import profileDoc from './profile.json';
+import { repos } from './githubRepos';
 
 // ---------------------------------------------------------------------------
 // Profile content comes from Supabase (data/profile.json, refreshed at build by
@@ -73,8 +73,7 @@ export const academicsData: AcademicItem[] = visible(doc.education).map((e: any)
   fieldOfStudy: tr(e.field_of_study),
   courses: trList(e.courses),
   honors: e.honors ? tr(e.honors) : undefined,
-  logoUrl: e.logo_url || undefined,
-  linkedProjects: doc.projects.filter((p: any) => p.education_id === e.id).map((p: any) => p.id)
+  logoUrl: e.logo_url || undefined
 }));
 
 export const experienceData: ExperienceItem[] = visible(doc.experiences).map((e: any) => {
@@ -95,31 +94,9 @@ export const experienceData: ExperienceItem[] = visible(doc.experiences).map((e:
     description: tr(e.description),
     achievements: bulletsOf(e.bullets),
     engagements: engagements.length ? engagements : undefined,
-    technologies: e.technologies ?? [],
-    linkedProjects: doc.projects.filter((p: any) => p.experience_id === e.id).map((p: any) => p.id)
+    technologies: e.technologies ?? []
   };
 });
-
-const CONTEXT: Record<string, { key: ProjectItem['context']; label: { en: string; fr: string } }> = {
-  school: { key: 'School', label: { en: 'School Project', fr: 'Projet Scolaire' } },
-  work: { key: 'Work', label: { en: 'Work Project', fr: 'Projet Professionnel' } },
-  personal: { key: 'Personal', label: { en: 'Personal Project', fr: 'Projet Personnel' } }
-};
-
-export const projectsData: ProjectItem[] = visible(doc.projects).map((p: any) => ({
-  id: p.id,
-  title: tr(p.title).en,
-  context: CONTEXT[p.context].key,
-  contextLabel: CONTEXT[p.context].label,
-  teamSize: p.team_size ?? 1,
-  duration: tr(p.duration),
-  shortDescription: tr(p.short_description ?? p.description),
-  fullDescription: tr(p.description ?? p.short_description),
-  tags: p.technologies ?? [],
-  repoUrl: p.repo_url || undefined,
-  demoUrl: p.demo_url || undefined,
-  featured: p.featured
-}));
 
 export const skillCategoriesData: SkillCategory[] = visible(doc.skillCategories).map((c: any) => ({
   id: c.id,
@@ -142,7 +119,7 @@ export const personalInterestsData: PersonalInterest[] = visible(doc.interests).
 }));
 
 // Helper functions to calculate stats dynamically
-export const getTotalProjectsCount = (): string => `${projectsData.length}+`;
+export const getTotalProjectsCount = (): string => `${repos.value.length}+`;
 
 export const getYearsOfExperienceCount = (): string => {
   const isFullTime = (exp: ExperienceItem) => {
@@ -196,13 +173,12 @@ export const translations: Record<'en' | 'fr', TranslationStrings> = {
     },
     projects: {
       title: 'Projects & Portfolio',
-      subtitle: 'Selected work across machine learning, web applications, and data engineering.',
-      allContexts: 'All Categories',
-      filterBy: 'Filter by context',
-      teamSize: 'Team size',
-      duration: 'Duration',
+      subtitle: 'My public GitHub repositories, pulled live from GitHub.',
+      allLanguages: 'All',
       viewRepo: 'Repository',
-      liveDemo: 'Live Demo'
+      liveDemo: 'Live Demo',
+      updated: 'Updated',
+      noDescription: 'No description yet.'
     },
     skills: {
       title: 'Skills & Expertise',
@@ -266,13 +242,12 @@ export const translations: Record<'en' | 'fr', TranslationStrings> = {
     },
     projects: {
       title: 'Projets & Réalisations',
-      subtitle: "Sélection de réalisations en machine learning, applications web et data engineering.",
-      allContexts: 'Toutes les catégories',
-      filterBy: 'Filtrer par contexte',
-      teamSize: 'Taille équipe',
-      duration: 'Durée',
+      subtitle: "Mes dépôts GitHub publics, chargés en direct depuis GitHub.",
+      allLanguages: 'Tous',
       viewRepo: 'Code Source',
-      liveDemo: 'Démo en Direct'
+      liveDemo: 'Démo en Direct',
+      updated: 'Mis à jour',
+      noDescription: 'Pas encore de description.'
     },
     skills: {
       title: 'Compétences Techniques',
