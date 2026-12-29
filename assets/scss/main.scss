@@ -48,12 +48,30 @@ button {
   padding: 1.75rem;
   transition: transform $transition-smooth, border-color $transition-smooth, box-shadow $transition-smooth;
   position: relative;
-  overflow: hidden;
 
   &:hover {
     transform: translateY(-4px);
     border-color: $border-light;
     box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+  }
+
+  // Border lit in the page color near the cursor (position set by useCardGlow.ts)
+  @media (hover: hover) and (pointer: fine) {
+    &::after {
+      content: '';
+      position: absolute;
+      inset: -1px;
+      padding: 1px;
+      border-radius: inherit;
+      pointer-events: none;
+      background: radial-gradient(
+        280px circle at var(--glow-x, -999px) var(--glow-y, -999px),
+        rgba(var(--glow-rgb), 0.9),
+        rgba(var(--glow-rgb), 0)
+      );
+      // Cut out the middle, leaving only the 1px border
+      mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    }
   }
 }
 

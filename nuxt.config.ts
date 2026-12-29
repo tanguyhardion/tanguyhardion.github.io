@@ -6,6 +6,7 @@ export default defineNuxtConfig({
   app: {
     baseURL: '/',
     head: {
+      htmlAttrs: { lang: 'en' },
       title: 'Tanguy Hardion',
       meta: [
         { charset: 'utf-8' },

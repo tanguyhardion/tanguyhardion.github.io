@@ -20,7 +20,7 @@
           :subtitle="item.institution[currentLang]"
           :location="item.location[currentLang]"
           :period="item.period"
-          :gpa="item.gpa"
+          :gpa="item.gpa?.[currentLang]"
           :gpa-label="t.academics.gpaLabel"
           :description="item.fieldOfStudy[currentLang]"
           :section-title="t.academics.courseworkLabel"
@@ -35,7 +35,7 @@
 
 <script setup lang="ts">
 import { computed } from 'vue';
-import { Icon } from '@iconify/vue';
+import { Icon } from '@iconify/vue/offline';
 import { useLanguage } from '~/composables/useLanguage';
 import { academicsData } from '~/data/portfolioData';
 import TimelineItem from '~/components/TimelineItem.vue';

@@ -26,7 +26,7 @@
 
 <script setup lang="ts">
 import { computed } from 'vue';
-import { Icon } from '@iconify/vue';
+import { Icon } from '@iconify/vue/offline';
 import { useLanguage } from '~/composables/useLanguage';
 import { skillCategoriesData } from '~/data/portfolioData';
 import SkillGrid from '~/components/SkillGrid.vue';

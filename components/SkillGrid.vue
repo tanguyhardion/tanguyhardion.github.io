@@ -23,7 +23,7 @@
 </template>
 
 <script setup lang="ts">
-import { Icon } from '@iconify/vue';
+import { Icon } from '@iconify/vue/offline';
 import type { SkillCategory } from '~/types/portfolio';
 import { useLanguage } from '~/composables/useLanguage';
 

@@ -1,20 +1,27 @@
 import { ref } from 'vue';
+import type { Language } from '~/types/portfolio';
 
 export const useResumeDate = () => {
   const dates = ref<Record<string, string>>({});
   const loading = ref<boolean>(false);
   const error = ref<string | null>(null);
 
-  // Default fallback dates if API rate limit or local demo
-  const fallbackDates: Record<string, string> = {
-    'public/resumes/Tanguy_Hardion_Resume_EN.pdf': 'July 2026',
-    'public/resumes/Tanguy_Hardion_Resume_FR.pdf': 'July 2026',
-    'public/resumes/Tanguy_Hardion_Resume_US_OnePage.pdf': 'July 2026'
+  // Shown until GitHub answers, or if it doesn't (rate limit, offline)
+  const FALLBACK_DATE = '2026-07-01T12:00:00Z';
+
+  /** "July 26, 2026" / "26 juillet 2026", or just the month and year for the fallback. */
+  const formatResumeDate = (repoFilePath: string, lang: Language) => {
+    const date = dates.value[repoFilePath];
+    return new Date(date ?? FALLBACK_DATE).toLocaleDateString(lang === 'fr' ? 'fr-FR' : 'en-US', {
+      year: 'numeric',
+      month: 'long',
+      day: date ? 'numeric' : undefined
+    });
   };
 
   const fetchResumeDate = async (repoFilePath: string, ownerRepo: string = 'tanguyhardion/tanguyhardion.github.io') => {
     if (dates.value[repoFilePath]) {
-      return dates.value[repoFilePath];
+      return;
     }
 
     try {
@@ -34,23 +41,11 @@ export const useResumeDate = () => {
       if (Array.isArray(data) && data.length > 0) {
         const commitDateRaw = data[0].commit?.committer?.date || data[0].commit?.author?.date;
         if (commitDateRaw) {
-          const dateObj = new Date(commitDateRaw);
-          const formatted = dateObj.toLocaleDateString('en-US', {
-            year: 'numeric',
-            month: 'long',
-            day: 'numeric'
-          });
-          dates.value[repoFilePath] = formatted;
-          return formatted;
+          dates.value[repoFilePath] = commitDateRaw;
         }
       }
-      
-      dates.value[repoFilePath] = fallbackDates[repoFilePath] || 'July 2026';
-      return dates.value[repoFilePath];
     } catch (e: any) {
       console.warn(`Could not fetch GitHub commit date for ${repoFilePath}, using fallback.`, e);
-      dates.value[repoFilePath] = fallbackDates[repoFilePath] || 'July 2026';
-      return dates.value[repoFilePath];
     } finally {
       loading.value = false;
     }
@@ -60,6 +55,7 @@ export const useResumeDate = () => {
     dates,
     loading,
     error,
+    formatResumeDate,
     fetchResumeDate
   };
 };

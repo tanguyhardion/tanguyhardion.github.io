@@ -74,7 +74,7 @@ export interface AcademicItem {
   institution: { en: string; fr: string };
   location: { en: string; fr: string };
   period: string;
-  gpa?: string;
+  gpa?: { en: string; fr: string };
   fieldOfStudy: { en: string; fr: string };
   courses: { en: string[]; fr: string[] };
   logoUrl?: string;

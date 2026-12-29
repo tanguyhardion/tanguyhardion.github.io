@@ -34,7 +34,7 @@
                   <line x1="8" y1="2" x2="8" y2="6"/>
                   <line x1="3" y1="10" x2="21" y2="10"/>
                 </svg>
-                {{ t.more.lastUpdated }}: {{ dates[resume.filePathInRepo] || 'July 2026' }}
+                {{ t.more.lastUpdated }}{{ currentLang === 'fr' ? ' :' : ':' }} {{ formatResumeDate(resume.filePathInRepo, currentLang) }}
               </span>
             </div>
 
@@ -124,14 +124,14 @@
 
 <script setup lang="ts">
 import { onMounted, computed } from 'vue';
-import { Icon } from '@iconify/vue';
+import { Icon } from '@iconify/vue/offline';
 import { useLanguage } from '~/composables/useLanguage';
 import { useResumeDate } from '~/composables/useResumeDate';
 import { resumeFormatsData, languagesData, personalInterestsData } from '~/data/portfolioData';
 import TableOfContents, { type TocItem } from '~/components/TableOfContents.vue';
 
 const { currentLang, t } = useLanguage();
-const { dates, fetchResumeDate } = useResumeDate();
+const { formatResumeDate, fetchResumeDate } = useResumeDate();
 
 const tocItems = computed<TocItem[]>(() => [
   {

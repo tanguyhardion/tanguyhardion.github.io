@@ -69,7 +69,7 @@ export const academicsData: AcademicItem[] = visible(doc.education).map((e: any)
   institution: tr({ en: e.institution }),
   location: tr(e.location),
   period: period(e.start_date, e.end_date),
-  gpa: e.gpa || e.honors?.en || undefined,
+  gpa: e.gpa ? tr({ en: e.gpa }) : e.honors ? tr(e.honors) : undefined,
   fieldOfStudy: tr(e.field_of_study),
   courses: trList(e.courses),
   honors: e.honors ? tr(e.honors) : undefined,
@@ -259,12 +259,12 @@ export const translations: Record<'en' | 'fr', TranslationStrings> = {
       subtitle: 'Téléchargement de CV, langues parlées et centres d\'intérêt.',
       resumesTitle: 'Téléchargement du CV',
       resumesSubtitle: 'Téléchargez mon CV dans le format de votre choix. Dates mises à jour en direct via l\'API GitHub.',
-      lastUpdated: 'Mis à jour le',
+      lastUpdated: 'Mis à jour',
       download: 'Télécharger PDF',
       open: 'Ouvrir',
       languagesTitle: 'Langues Parlées',
       languagesSubtitle: 'Niveaux CECRL et capacités linguistiques.',
-      interestsTitle: 'Passions & Centred d\'Intérêt',
+      interestsTitle: 'Passions & Centres d\'Intérêt',
       interestsSubtitle: 'Ce qui me passionne en dehors du domaine professionnel.'
     },
     footer: {

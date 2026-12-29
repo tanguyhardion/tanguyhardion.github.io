@@ -8,7 +8,7 @@
 
     <h3 class="item-title">{{ title }}</h3>
     <h4 class="item-subtitle">
-      <a :href="mapsUrl" target="_blank" rel="noopener noreferrer" class="place-link" :title="`View ${subtitle}, ${location} on Google Maps`">
+      <a :href="mapsUrl" target="_blank" rel="noopener noreferrer" class="place-link" :title="mapsTitle">
         <Icon icon="ph:map-pin-bold" class="map-icon" />
         <span class="place-name">{{ subtitle }}</span> • <span class="location">{{ location }}</span>
       </a>
@@ -60,7 +60,7 @@
 
 <script setup lang="ts">
 import { computed } from 'vue';
-import { Icon } from '@iconify/vue';
+import { Icon } from '@iconify/vue/offline';
 import { useLanguage } from '~/composables/useLanguage';
 import { formatPeriod } from '~/utils/dateUtils';
 
@@ -84,6 +84,11 @@ const props = defineProps<{
 const { currentLang } = useLanguage();
 
 const formattedPeriod = computed(() => formatPeriod(props.period, currentLang.value));
+
+const mapsTitle = computed(() => {
+  const place = `${props.subtitle}, ${props.location}`;
+  return currentLang.value === 'fr' ? `Voir ${place} sur Google Maps` : `View ${place} on Google Maps`;
+});
 
 const mapsUrl = computed(() => {
   const query = encodeURIComponent(`${props.subtitle}, ${props.location}`);

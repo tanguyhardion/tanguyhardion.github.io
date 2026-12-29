@@ -47,7 +47,7 @@
 
 <script setup lang="ts">
 import { ref, computed, onMounted } from 'vue';
-import { Icon } from '@iconify/vue';
+import { Icon } from '@iconify/vue/offline';
 import { useLanguage } from '~/composables/useLanguage';
 import { repos, refreshRepos } from '~/data/githubRepos';
 import ProjectCard from '~/components/ProjectCard.vue';

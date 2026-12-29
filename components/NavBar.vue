@@ -111,7 +111,7 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 import { useRoute } from 'vue-router';
-import { Icon } from '@iconify/vue';
+import { Icon } from '@iconify/vue/offline';
 import { useLanguage } from '~/composables/useLanguage';
 import { useBacklight } from '~/composables/useBacklight';
 import { contact } from '~/data/portfolioData';
