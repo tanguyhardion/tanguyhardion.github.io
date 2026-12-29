@@ -46,10 +46,12 @@ onUnmounted(() => {
 
 const glowStyle = computed(() => {
   const { x, y } = mousePosition.value;
-  const rgb = activeTheme.value.glowRgb;
+  const { glowRgb: rgb, textGlow } = activeTheme.value;
+  // TextBacklight's boost also brightens this glow: start dimmer so text keeps its contrast
+  const alpha = textGlow ? 0.17 : 0.28;
   return {
     transform: `translate3d(${x - 300}px, ${y - 300}px, 0)`,
-    background: `radial-gradient(circle, rgba(${rgb}, 0.28) 0%, rgba(${rgb}, 0.08) 45%, rgba(0, 0, 0, 0) 70%)`
+    background: `radial-gradient(circle, rgba(${rgb}, ${alpha}) 0%, rgba(${rgb}, ${alpha * 0.3}) 45%, rgba(0, 0, 0, 0) 70%)`
   };
 });
 

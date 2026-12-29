@@ -11,7 +11,7 @@
           <p class="hero-summary">{{ t.home.summary }}</p>
 
           <div class="hero-cta-group">
-            <NuxtLink to="/projects" class="cta-btn primary">
+            <NuxtLink to="/projects" class="cta-btn primary above-text-backlight">
               <span>{{ t.home.ctaProjects }}</span>
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <line x1="5" y1="12" x2="19" y2="12"/>
@@ -25,7 +25,7 @@
         </div>
 
         <!-- Right Solar System Visual Column -->
-        <div class="hero-visual" v-reveal:scale="150">
+        <div class="hero-visual above-text-backlight" v-reveal:scale="150">
           <SolarSystemHero />
         </div>
       </div>

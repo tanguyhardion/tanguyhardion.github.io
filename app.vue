@@ -5,6 +5,7 @@
     <NavBar />
     <NuxtPage />
     <Footer />
+    <TextBacklight />
   </div>
 </template>
 

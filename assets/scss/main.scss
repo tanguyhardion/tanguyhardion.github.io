@@ -137,6 +137,12 @@ button {
   }
 }
 
+/* Keeps an element out of the cursor text tint (TextBacklight.vue, z-index 11) */
+.above-text-backlight {
+  position: relative;
+  z-index: 12;
+}
+
 /* Page Transitions */
 .page-enter-active,
 .page-leave-active {
@@ -179,7 +185,9 @@ button {
 
   &.revealed {
     opacity: 1;
-    transform: translateY(0) translateX(0) scale(1);
+    // No leftover stacking context, so .above-text-backlight works inside revealed elements
+    transform: none;
+    will-change: auto;
   }
 }
 
