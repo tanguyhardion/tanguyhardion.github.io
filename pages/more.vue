@@ -184,12 +184,9 @@ onMounted(() => {
 /* Resumes Grid */
 .resumes-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  // As many columns as fit without squeezing the two buttons
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 308px), 1fr));
   gap: 1.5rem;
-
-  @media (max-width: 900px) {
-    grid-template-columns: 1fr;
-  }
 
   .resume-card {
     display: flex;
@@ -235,7 +232,7 @@ onMounted(() => {
 
   .resume-actions {
     display: flex;
-    gap: 0.75rem;
+    gap: 0.5rem;
     align-items: center;
 
     .action-btn {
@@ -244,7 +241,7 @@ onMounted(() => {
       align-items: center;
       justify-content: center;
       gap: 0.4rem;
-      padding: 0.6rem 0.85rem;
+      padding: 0.6rem;
       border-radius: $radius-sm;
       font-size: 0.875rem;
       font-weight: 600;

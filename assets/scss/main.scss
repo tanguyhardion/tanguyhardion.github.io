@@ -83,6 +83,22 @@ button {
   padding: 0 1.5rem;
 }
 
+/* Where the "On this page" panel sits beside the content (TableOfContents.vue), keep its space free:
+   the panel's width, its 1.5rem offset from the edge and a gap. 570px is half of .container. */
+@media (min-width: 1201px) {
+  .page-wrapper:has(.toc-wrapper) {
+    --toc-space: 278px;
+
+    &:has(.toc-wrapper.is-collapsed) {
+      --toc-space: 92px;
+    }
+
+    .container {
+      padding-right: max(1.5rem, calc(570px + var(--toc-space) - 50%));
+    }
+  }
+}
+
 /* Page Section Wrappers */
 .page-wrapper {
   padding-top: 7rem;
